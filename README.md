@@ -1,18 +1,14 @@
 <!-- The plates and section headers in profile/ are drawn by scripts/build-cards.mjs from public GitHub data and redrawn every day by .github/workflows/update-cards.yml. Texts live at the top of that script. -->
 
-<img alt="Operation I, commit map: Adyan Midzic, full-stack developer at HTL Leonding. The last year of contributions drawn as a contour map: busier days rise as higher ground, the busiest day is marked with a king." src="./profile/terrain.svg" width="100%">
+<img alt="Adyan Midzic, full-stack developer at HTL Leonding. Contributions of the last year shown as a contour map; the busiest day is marked." src="./profile/terrain.svg" width="100%">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=2800&pause=900&color=E0173C&center=true&vCenter=true&width=640&lines=%3E+every+commit+is+a+move+on+the+board;%3E+building+full-stack+web+apps;%3E+React+%2B+Next.js+%2B+TypeScript;%3E+learning+by+building;%3E+all+according+to+plan." alt="Typing animation: every commit is a move on the board, building full-stack web apps, React, Next.js, TypeScript, learning by building, all according to plan" />
-</p>
+<img alt="About me: I'm a software engineering student at HTL Leonding in Austria and build full-stack web apps with React, Next.js, TypeScript and Express. I like to build the basics myself, like HTTP servers on raw sockets. Right now I'm building TableTap." src="./profile/about.svg" width="100%">
 
-<img alt="Operation II, dossier: I'm a software engineering student at HTL Leonding in Austria and build full-stack web apps with React, Next.js, TypeScript and Express. I like to build the basics myself, like HTTP servers on raw sockets. Right now I'm building TableTap." src="./profile/about.svg" width="100%">
+<img alt="Tech stack: TypeScript, JavaScript, Java, Go, PHP, Python, HTML, CSS. Frontend: React, Next.js, Vue, Tailwind. Backend and data: Node.js, Express, MySQL, MongoDB. Tools and design: Docker, Git, GitHub, GitHub Actions, Linux, Arch, Figma, After Effects, Premiere Pro." src="./profile/arsenal.svg" width="100%">
 
-<img alt="Arsenal, tech stack: TypeScript, JavaScript, Java, Go, PHP, Python, HTML, CSS. Frontend: React, Next.js, Vue, Tailwind. Backend and data: Node.js, Express, MySQL, MongoDB. Tools and design: Docker, Git, GitHub, GitHub Actions, Linux, Arch, Figma, After Effects, Premiere Pro." src="./profile/arsenal.svg" width="100%">
+<img alt="GitHub statistics: contributions, active days, streaks, repositories, stars and followers, contributions per month and per weekday, languages and recently pushed repositories." src="./profile/stats.svg" width="100%">
 
-<img alt="Operation III, strategy board: contributions, active days, streaks, repositories, stars and followers, contributions per month and per weekday, languages and recently pushed repositories." src="./profile/stats.svg" width="100%">
-
-<img alt="Operation IV, next move: your move. A small chessboard plays a back-rank mate in a loop. Every project below is a move I have made, pick one or send me a message." src="./profile/next.svg" width="100%">
+<img alt="Projects and contact: a selection of my work. Feel free to reach out by email." src="./profile/next.svg" width="100%">
 
 <p align="center">
   <a href="https://github.com/AdyanMidzic08/TableTap"><img src="https://img.shields.io/badge/TableTap-Next.js_%C2%B7_WebSockets-5b3a8c?style=for-the-badge&labelColor=0c0912&logo=github" alt="TableTap" /></a>

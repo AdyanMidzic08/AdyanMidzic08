@@ -1,5 +1,5 @@
 // Draws the profile README plates (profile/*.svg) from public GitHub data; the daily workflow reruns it.
-// I Terrain (the last year as a topographic map) · II Field notes (about me) · III Survey data (stats)
+// Contributions (the last year as a topographic map) · About me · Tech stack · Stats · Projects
 // Texts live in NOW and ABOUT below: edit them there.
 // Run: GITHUB_TOKEN=... node scripts/build-cards.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -198,7 +198,7 @@ function terrainPlate(s) {
   ].map(([sym, t], i) => `${sym}<text x="644" y="${450 + i * 24}" ${MONO} font-size="11" fill="${C.ink}" fill-opacity=".85">${esc(t)}</text>`).join('');
 
   const css = `<style>.c{animation:rise .9s ease-out backwards}@keyframes rise{from{opacity:0}}.sum{animation:s 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}@keyframes s{50%{transform:scale(1.3)}}.scan{animation:scan 8s linear infinite}@keyframes scan{to{transform:translateX(1200px)}}</style>`;
-  return frame(H, 'OPERATION I · COMMIT MAP', `${css}
+  return frame(H, 'CONTRIBUTIONS', `${css}
 <g clip-path="url(#map)" fill="none" stroke-linecap="round">${lines}<g class="scan"><rect x="-120" y="27" width="120" height="${H - 54}" fill="url(#scan)" stroke="none"/><line x1="0" y1="27" x2="0" y2="${H - 27}" stroke="${C.glow}" stroke-opacity=".5"/></g></g>
 ${grat}${summits}
 <rect x="48" y="398" width="490" height="118" fill="${C.bg}" stroke="${C.ink}" stroke-width="1.5"/><rect x="54" y="404" width="478" height="106" fill="none" stroke="${C.ink}" stroke-opacity=".35"/>
@@ -234,45 +234,19 @@ function aboutPlate() {
       `<text x="722" y="${ry}" ${MONO} font-size="10" letter-spacing="2" fill="${C.dim}">${esc(k.toUpperCase())}</text>` +
       `<text x="722" y="${ry + 18}" ${SANS} font-size="16" font-weight="600" fill="${C.ink}">${esc(v)}</text></g>`;
   }).join('');
-  return frame(H, 'OPERATION II · DOSSIER', `
-${kicker(56, 64, 'DOSSIER · ABOUT ME')}
+  return frame(H, 'ABOUT', `
+${kicker(56, 64, 'ABOUT ME')}
 <text x="54" y="112" ${SANS} font-size="40" font-weight="900" fill="${C.ink}">${esc(ABOUT.hello)}<tspan class="cur" fill="${C.glow}">_</tspan></text>
 ${story}
 ${box(700, 62, 450, H - 112)}${sheet}`);
 }
 
-// Next move: a small board that loops a back-rank mate. Hidden pieces of the sequence use opacity="0",
-// so where CSS animation does not run the board simply shows the starting position.
 function nextPlate() {
-  const H = 310, sq = 28, bx = 870, by = 44;
-  const at = (file, rank) => [bx + 'abcdefgh'.indexOf(file) * sq, by + (8 - rank) * sq];
-  let board = '';
-  for (let f = 0; f < 8; f++) for (let r = 1; r <= 8; r++) {
-    board += `<rect x="${bx + f * sq}" y="${by + (8 - r) * sq}" width="${sq}" height="${sq}" fill="${(f + r) % 2 ? '#1a1228' : '#3a2a5a'}"/>`;
-  }
-  const glyph = (sqr, g, col, cls = '') => { const [x, y] = at(sqr[0], +sqr[1]); return `<text${cls ? ` class="${cls}"` : ''} x="${x + sq / 2}" y="${y + 24}" text-anchor="middle" font-size="27" fill="${col}">${g}</text>`; };
-  const pawn = (sqr, col) => { const [x, y] = at(sqr[0], +sqr[1]), cx = x + sq / 2; return `<circle cx="${cx}" cy="${y + 11}" r="5" fill="${col}"/><path d="M${cx - 8} ${y + 23}h16l-4.5 -8h-7z" fill="${col}"/>`; };
-  const [kx, ky] = at('g', 8);
-  const labels = [...'abcdefgh'].map((f, i) => `<text x="${bx + i * sq + sq / 2}" y="${by + 8 * sq + 14}" text-anchor="middle" ${MONO} font-size="9" fill="${C.dim}">${f}</text>`).join('') +
-    [1, 2, 3, 4, 5, 6, 7, 8].map((r) => `<text x="${bx - 10}" y="${by + (8 - r) * sq + 17}" text-anchor="middle" ${MONO} font-size="9" fill="${C.dim}">${r}</text>`).join('');
-  const css = `<style>
-.rook{animation:rook 9s ease-in-out infinite}@keyframes rook{0%,15%{transform:translateY(0);opacity:1}35%,92%{transform:translateY(-${7 * sq}px);opacity:1}96%{transform:translateY(-${7 * sq}px);opacity:0}97%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
-.flash{animation:flash 9s infinite}@keyframes flash{0%,36%{opacity:0}40%,92%{opacity:.65}96%,100%{opacity:0}}
-.tip{transform-box:fill-box;transform-origin:50% 100%;animation:tip 9s infinite}@keyframes tip{0%,44%{transform:rotate(0)}52%,92%{transform:rotate(85deg)}96%,100%{transform:rotate(0)}}
-.mate{animation:mate 9s infinite}@keyframes mate{0%,52%{opacity:0}58%,92%{opacity:1}96%,100%{opacity:0}}
-</style>`;
-  return frame(H, 'OPERATION IV · NEXT MOVE', `${css}
-${kicker(56, 70, 'NEXT MOVE · PROJECTS & CONTACT')}
-<text x="54" y="138" ${SANS} font-size="54" font-weight="900" fill="${C.ink}">Your move.<tspan class="cur" fill="${C.glow}">_</tspan></text>
-<text x="56" y="184" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">Every project below is a move I've made on the board.</text>
-<text x="56" y="210" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">Pick one to explore, or send me a message.</text>
-<text x="56" y="252" ${MONO} font-size="13" fill="${C.dim}">1. Ra8<tspan class="mate" opacity="0" fill="${C.hot}" font-weight="700">#  checkmate</tspan></text>
-${board}<rect x="${bx}" y="${by}" width="${8 * sq}" height="${8 * sq}" fill="none" stroke="${C.hot}" stroke-width="1.5"/>${labels}
-<rect class="flash" opacity="0" x="${kx}" y="${ky}" width="${sq}" height="${sq}" fill="${C.glow}"/>
-${pawn('f7', C.ink)}${pawn('g7', C.ink)}${pawn('h7', C.ink)}${glyph('g8', '♚', C.ink, 'tip')}
-${pawn('f2', C.glow)}${pawn('g2', C.glow)}${pawn('h2', C.glow)}<g class="pulse">${glyph('g1', '♚', C.glow)}</g>
-<g class="rook">${glyph('a1', '♜', C.glow)}</g>
-<g class="mate" opacity="0"><rect x="${bx + 30}" y="${by + 3 * sq + 6}" width="${8 * sq - 60}" height="40" fill="${C.bg}" fill-opacity=".9" stroke="${C.hot}"/><text x="${bx + 4 * sq}" y="${by + 3 * sq + 32}" text-anchor="middle" ${MONO} font-size="15" font-weight="700" letter-spacing="4" fill="${C.hot}">CHECKMATE</text></g>`);
+  return frame(230, 'PROJECTS', `
+${kicker(56, 70, 'PROJECTS & CONTACT')}
+${heading(54, 116, 'Selected projects')}
+<text x="56" y="158" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">A selection of my work is linked below.</text>
+<text x="56" y="184" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">For questions or collaboration, feel free to reach out by email.</text>`);
 }
 
 async function loadIcons() {
@@ -302,8 +276,8 @@ function arsenalPlate(icons) {
       `<text x="58" y="${y + 41}" ${MONO} font-size="11" letter-spacing="2" fill="${C.hot}">${esc(cat.toUpperCase())}</text>${tiles}`;
   }).join('');
   const H = y0 + ARSENAL.length * rowH + 30;
-  return frame(H, 'ARSENAL · TECH STACK', `<style>.core{animation:core 2.6s ease-in-out infinite}@keyframes core{50%{stroke-opacity:.35}}</style>
-${kicker(56, 64, 'ARSENAL · TECH STACK')}${heading(54, 100, 'What I build with')}
+  return frame(H, 'TECH STACK', `<style>.core{animation:core 2.6s ease-in-out infinite}@keyframes core{50%{stroke-opacity:.35}}</style>
+${kicker(56, 64, 'TECH STACK')}${heading(54, 100, 'What I build with')}
 <rect x="930" y="80" width="16" height="16" fill="${C.bg}" stroke="${C.glow}" stroke-width="2"/><text x="956" y="93" ${MONO} font-size="11" fill="${C.dim}">use the most</text>
 ${rows}`);
 }
@@ -359,14 +333,14 @@ function statsPlate(s) {
       `<text x="1130" y="${y}" text-anchor="end" ${MONO} font-size="11" fill="${C.dim}">${ago(r.pushedAt)}</text>`;
   }).join('');
 
-  return frame(H, 'OPERATION III · STRATEGY BOARD', `<style>.draw{stroke-dasharray:1;animation:draw 1.8s ease-in-out .3s backwards}@keyframes draw{from{stroke-dashoffset:1}}.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.3,1) backwards}@keyframes grow{from{transform:scaleY(0)}}.hotbar{animation:grow .8s cubic-bezier(.2,.8,.3,1) backwards,hb 2.4s ease-in-out 1.6s infinite}@keyframes hb{50%{fill-opacity:.5}}</style>
-${kicker(56, 64, 'STRATEGY BOARD · MY GITHUB IN NUMBERS')}${heading(54, 100, 'The numbers')}
+  return frame(H, 'GITHUB STATISTICS', `<style>.draw{stroke-dasharray:1;animation:draw 1.8s ease-in-out .3s backwards}@keyframes draw{from{stroke-dashoffset:1}}.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.3,1) backwards}@keyframes grow{from{transform:scaleY(0)}}.hotbar{animation:grow .8s cubic-bezier(.2,.8,.3,1) backwards,hb 2.4s ease-in-out 1.6s infinite}@keyframes hb{50%{fill-opacity:.5}}</style>
+${kicker(56, 64, 'GITHUB STATISTICS')}${heading(54, 100, 'Activity overview')}
 <circle class="pulse" cx="1030" cy="96" r="4" fill="${C.live}"/><text x="1150" y="100" text-anchor="end" ${MONO} font-size="10" fill="${C.dim}">updated ${new Date().toISOString().slice(0, 10)}</text>
 ${box(50, 128, 1100, 104)}${row}
-${box(50, 252, 620, 225, 'CAMPAIGN · CONTRIBUTIONS PER MONTH')}${profile}
-${box(700, 252, 450, 225, `TACTICS · MOST ACTIVE ON ${names[order.indexOf(best)]}`)}${bars}
-${box(50, 497, 620, 115, 'ARSENAL · SHARE OF MY PUBLIC CODE')}${langBar}
-${box(700, 497, 450, 115, 'LATEST MOVES · RECENTLY PUSHED')}${recent}`);
+${box(50, 252, 620, 225, 'CONTRIBUTIONS PER MONTH')}${profile}
+${box(700, 252, 450, 225, `MOST ACTIVE ON ${names[order.indexOf(best)]}`)}${bars}
+${box(50, 497, 620, 115, 'LANGUAGES · SHARE OF PUBLIC CODE')}${langBar}
+${box(700, 497, 450, 115, 'RECENTLY PUSHED')}${recent}`);
 }
 
 function selfCheck() {
