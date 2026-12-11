@@ -241,12 +241,38 @@ ${story}
 ${box(700, 62, 450, H - 112)}${sheet}`);
 }
 
+// Next move: a small board that loops a back-rank mate. Hidden pieces of the sequence use opacity="0",
+// so where CSS animation does not run the board simply shows the starting position.
 function nextPlate() {
-  return frame(230, 'PROJECTS', `
+  const H = 310, sq = 28, bx = 870, by = 44;
+  const at = (file, rank) => [bx + 'abcdefgh'.indexOf(file) * sq, by + (8 - rank) * sq];
+  let board = '';
+  for (let f = 0; f < 8; f++) for (let r = 1; r <= 8; r++) {
+    board += `<rect x="${bx + f * sq}" y="${by + (8 - r) * sq}" width="${sq}" height="${sq}" fill="${(f + r) % 2 ? '#1a1228' : '#3a2a5a'}"/>`;
+  }
+  const glyph = (sqr, g, col, cls = '') => { const [x, y] = at(sqr[0], +sqr[1]); return `<text${cls ? ` class="${cls}"` : ''} x="${x + sq / 2}" y="${y + 24}" text-anchor="middle" font-size="27" fill="${col}">${g}</text>`; };
+  const pawn = (sqr, col) => { const [x, y] = at(sqr[0], +sqr[1]), cx = x + sq / 2; return `<circle cx="${cx}" cy="${y + 11}" r="5" fill="${col}"/><path d="M${cx - 8} ${y + 23}h16l-4.5 -8h-7z" fill="${col}"/>`; };
+  const [kx, ky] = at('g', 8);
+  const labels = [...'abcdefgh'].map((f, i) => `<text x="${bx + i * sq + sq / 2}" y="${by + 8 * sq + 14}" text-anchor="middle" ${MONO} font-size="9" fill="${C.dim}">${f}</text>`).join('') +
+    [1, 2, 3, 4, 5, 6, 7, 8].map((r) => `<text x="${bx - 10}" y="${by + (8 - r) * sq + 17}" text-anchor="middle" ${MONO} font-size="9" fill="${C.dim}">${r}</text>`).join('');
+  const css = `<style>
+.rook{animation:rook 9s ease-in-out infinite}@keyframes rook{0%,15%{transform:translateY(0);opacity:1}35%,92%{transform:translateY(-${7 * sq}px);opacity:1}96%{transform:translateY(-${7 * sq}px);opacity:0}97%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
+.flash{animation:flash 9s infinite}@keyframes flash{0%,36%{opacity:0}40%,92%{opacity:.65}96%,100%{opacity:0}}
+.tip{transform-box:fill-box;transform-origin:50% 100%;animation:tip 9s infinite}@keyframes tip{0%,44%{transform:rotate(0)}52%,92%{transform:rotate(85deg)}96%,100%{transform:rotate(0)}}
+.mate{animation:mate 9s infinite}@keyframes mate{0%,52%{opacity:0}58%,92%{opacity:1}96%,100%{opacity:0}}
+</style>`;
+  return frame(H, 'PROJECTS', `${css}
 ${kicker(56, 70, 'PROJECTS & CONTACT')}
 ${heading(54, 116, 'Selected projects')}
 <text x="56" y="158" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">A selection of my work is linked below.</text>
-<text x="56" y="184" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">For questions or collaboration, feel free to reach out by email.</text>`);
+<text x="56" y="184" ${SANS} font-size="17" fill="${C.ink}" fill-opacity=".85">For questions or collaboration, feel free to reach out by email.</text>
+<text x="56" y="232" ${MONO} font-size="13" fill="${C.dim}">1. Ra8<tspan class="mate" opacity="0" fill="${C.hot}" font-weight="700">#  checkmate</tspan></text>
+${board}<rect x="${bx}" y="${by}" width="${8 * sq}" height="${8 * sq}" fill="none" stroke="${C.hot}" stroke-width="1.5"/>${labels}
+<rect class="flash" opacity="0" x="${kx}" y="${ky}" width="${sq}" height="${sq}" fill="${C.glow}"/>
+${pawn('f7', C.ink)}${pawn('g7', C.ink)}${pawn('h7', C.ink)}${glyph('g8', '♚', C.ink, 'tip')}
+${pawn('f2', C.glow)}${pawn('g2', C.glow)}${pawn('h2', C.glow)}<g class="pulse">${glyph('g1', '♚', C.glow)}</g>
+<g class="rook">${glyph('a1', '♜', C.glow)}</g>
+<g class="mate" opacity="0"><rect x="${bx + 30}" y="${by + 3 * sq + 6}" width="${8 * sq - 60}" height="40" fill="${C.bg}" fill-opacity=".9" stroke="${C.hot}"/><text x="${bx + 4 * sq}" y="${by + 3 * sq + 32}" text-anchor="middle" ${MONO} font-size="15" font-weight="700" letter-spacing="4" fill="${C.hot}">CHECKMATE</text></g>`);
 }
 
 async function loadIcons() {

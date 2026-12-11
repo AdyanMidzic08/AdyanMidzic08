@@ -8,7 +8,7 @@
 
 <img alt="GitHub statistics: contributions, active days, streaks, repositories, stars and followers, contributions per month and per weekday, languages and recently pushed repositories." src="./profile/stats.svg" width="100%">
 
-<img alt="Projects and contact: a selection of my work. Feel free to reach out by email." src="./profile/next.svg" width="100%">
+<img alt="Projects and contact: a selection of my work. Feel free to reach out by email. A small chessboard plays a back-rank mate in a loop." src="./profile/next.svg" width="100%">
 
 <p align="center">
   <a href="https://github.com/AdyanMidzic08/TableTap"><img src="https://img.shields.io/badge/TableTap-Next.js_%C2%B7_WebSockets-5b3a8c?style=for-the-badge&labelColor=0c0912&logo=github" alt="TableTap" /></a>
